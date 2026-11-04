@@ -46,6 +46,10 @@ let isChinese = localStorage.getItem("preferredLanguage") === "zh";
 
 // 2. Define the function that updates the text based on 'isChinese' status
 function updateLanguage() {
+  // The November PDF has Chinese on page 1 and English on page 2.
+  const mealPlanLink = document.querySelector("[data-meal-plan]");
+  if (mealPlanLink) mealPlanLink.hash = isChinese ? "page=1" : "page=2";
+
   // Update Button Text
   if (translateBtn) {
     translateBtn.innerText = isChinese ? "English" : "中文";
@@ -106,7 +110,8 @@ function updateLanguage() {
       document.getElementById("link-fb").innerText = "訪問我們的 Facebook";
       document.getElementById("label-meals").innerText = "餐點:";
       document.getElementById("content-meals").innerHTML =
-        "提供午餐和兩次點心<br>配合過敏需求。<br><a href='documents/octobermeal.pdf' class='grid-link' id='link-meal'>查看每月菜單</a>";
+        "提供午餐和兩次點心<br>配合過敏需求。";
+      document.getElementById("link-meal").innerText = "查看十一月菜單";
     }
     if (document.getElementById("phil-quote")) {
       document.getElementById("phil-quote").innerText =
@@ -237,7 +242,7 @@ function updateLanguage() {
       document.getElementById("resource-title").innerText = "下載區與菜單";
 
       // Menu Card
-      document.getElementById("menu-title").innerText = "每月菜單";
+      document.getElementById("menu-title").innerText = "十一月菜單";
       document.getElementById("menu-desc").innerText =
         "查看我們本月的營養膳食計畫。";
       document.getElementById("menu-btn").innerText = "查看菜單";
@@ -311,9 +316,9 @@ function updateLanguage() {
       document.getElementById("label-socials").innerText = "Socials:";
       document.getElementById("link-fb").innerText = "Visit our Facebook";
       document.getElementById("label-meals").innerText = "Meals:";
-      // Update English section to fix the link and include target='_blank'
       document.getElementById("content-meals").innerHTML =
-        "2 Snack Breaks and Lunch.<br>Allergies Accommodated.<br><a href='documents/octobermeal.pdf' class='grid-link' id='link-meal' target='_blank'>View Monthly Meal Plan</a>";
+        "2 Snack Breaks and Lunch.<br>Allergies Accommodated.";
+      document.getElementById("link-meal").innerText = "View November Meal Plan";
     }
     if (document.getElementById("phil-quote")) {
       document.getElementById("phil-quote").innerText =
@@ -450,7 +455,7 @@ function updateLanguage() {
       document.getElementById("resource-title").innerText = "Downloads & Menus";
 
       // Menu Card
-      document.getElementById("menu-title").innerText = "Monthly Menu";
+      document.getElementById("menu-title").innerText = "November Menu";
       document.getElementById("menu-desc").innerText =
         "View our nutritious meal plan for the current month.";
       document.getElementById("menu-btn").innerText = "View Menu";
